@@ -17,7 +17,7 @@ require_relative '../s3/read_io'
 class MedusaStorage::Root::S3 < MedusaStorage::Root
 
   attr_accessor :endpoint, :bucket, :region, :prefix, :aws_access_key_id, :aws_secret_access_key,
-                :force_path_style, :client_args, :copy_targets
+                :force_path_style, :client_args, :copy_targets, :s3_client
 
   #md5_sum and mtime are rclone compatible names
   # in rclone the md5_sum is the base64 encoded 128 bit md5 sum
@@ -38,10 +38,11 @@ class MedusaStorage::Root::S3 < MedusaStorage::Root
     self.aws_secret_access_key = args[:aws_secret_access_key]
     self.force_path_style = args[:force_path_style] || false
     initialize_client_args
+    self.s3_client = new_s3_client
     initialize_copy_targets(args[:copy_targets])
   end
 
-  def s3_client
+  def new_s3_client
     Aws::S3::Client.new(client_args)
   end
 
