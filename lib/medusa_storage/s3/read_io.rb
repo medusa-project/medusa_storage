@@ -11,9 +11,9 @@
 require 'io/like'
 require_relative '../s3'
 
-class MedusaStorage::S3::ReadIO
+include IO::LikeHelpers
 
-  include IO::Like
+class MedusaStorage::S3::ReadIO < IO::Like
 
   attr_accessor :root, :key, :position
 
