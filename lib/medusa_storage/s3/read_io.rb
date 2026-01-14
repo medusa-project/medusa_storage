@@ -18,6 +18,7 @@ class MedusaStorage::S3::ReadIO < IO::Like
   attr_accessor :root, :key, :position
 
   def initialize(root, key)
+    super() # Initialize IO::Like parent class first
     self.root = root
     self.key = key
     self.position = 0
