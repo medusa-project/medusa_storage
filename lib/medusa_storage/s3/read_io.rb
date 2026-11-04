@@ -11,14 +11,13 @@
 require 'io/like'
 require_relative '../s3'
 
-include IO::LikeHelpers
+class MedusaStorage::S3::ReadIO
 
-class MedusaStorage::S3::ReadIO < IO::Like
+  include IO::Like
 
   attr_accessor :root, :key, :position
 
   def initialize(root, key)
-    super() # Initialize IO::Like parent class first
     self.root = root
     self.key = key
     self.position = 0
