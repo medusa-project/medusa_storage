@@ -37,9 +37,6 @@ the S3 client-reuse implementation from `master` version 0.6.6. This patch
 version also constrains `io-like` to its compatible API; increasing the version
 alone would not prevent an incompatible dependency from being selected.
 
-Earlier revisions of `databank` also reported version 0.6.6. Check both the
-version and Git revision in `Gemfile.lock` when identifying deployed code.
-
 ## Deployment and Testing
 
 After selecting a branch and constraining `io-like`, update the application's
